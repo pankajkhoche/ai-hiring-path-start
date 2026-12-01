@@ -70,7 +70,7 @@ function publicUser(u) {
   if (!u) return null;
   const access = computeAccess(u);
   return {
-    id: u.id, name: u.name, email: u.email, role: u.role,
+    id: u.id, name: u.name, email: u.email, phone: u.phone || null, role: u.role,
     createdAt: u.createdAt, trialEndsAt: u.trialEndsAt,
     subscription: u.subscription || null, manualGrant: u.manualGrant || null,
     emailVerified: Boolean(u.emailVerified),
@@ -154,14 +154,14 @@ async function handle(request, { params }) {
 
     // ===== Auth =====
     if (route === '/auth/register' && method === 'POST') {
-      const { name, email, password, role } = body;
+      const { name, email, phone, password, role } = body;
       if (!name || !email || !password) return err('name, email and password are required');
       const exists = await db.collection('users').findOne({ email: String(email).toLowerCase() });
       if (exists) return err('An account with this email already exists', 409);
       const allowedRoles = ['CANDIDATE', 'RECRUITER'];
       const now = new Date();
       const user = {
-        id: uuidv4(), name, email: String(email).toLowerCase(), passwordHash: hashPassword(password),
+        id: uuidv4(), name, email: String(email).toLowerCase(), phone: phone ? String(phone).trim() : null, passwordHash: hashPassword(password),
         role: allowedRoles.includes(role) ? role : 'CANDIDATE',
         trialStartsAt: now, trialEndsAt: new Date(now.getTime() + 90 * 86400000),
         subscription: null, manualGrant: null, profile: {}, emailVerified: false, createdAt: now,

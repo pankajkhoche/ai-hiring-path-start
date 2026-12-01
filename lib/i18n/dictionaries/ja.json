@@ -202,6 +202,8 @@
       "subheading": "3ヶ月間のプレミアムトライアルを即座に開始。",
       "fullName": "フルネーム",
       "email": "メール",
+      "phone": "電話番号（任意）",
+      "phonePlaceholder": "+91 98765 43210",
       "password": "パスワード",
       "passwordHint": "6文字以上",
       "iAmA": "私は",
