@@ -15,7 +15,7 @@ import { useI18n } from '@/lib/i18n/context';
 export default function RegisterPage() {
   const router = useRouter();
   const { t } = useI18n();
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'CANDIDATE' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', role: 'CANDIDATE' });
   const [loading, setLoading] = useState(false);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -44,6 +44,7 @@ export default function RegisterPage() {
           <form onSubmit={submit} className="mt-8 space-y-4">
             <div className="space-y-2"><Label>{t('auth.register.fullName')}</Label><Input required value={form.name} onChange={set('name')} placeholder="Aarav Sharma" /></div>
             <div className="space-y-2"><Label>{t('auth.register.email')}</Label><Input type="email" required value={form.email} onChange={set('email')} placeholder="you@example.com" /></div>
+            <div className="space-y-2"><Label>{t('auth.register.phone')}</Label><Input type="tel" value={form.phone} onChange={set('phone')} placeholder={t('auth.register.phonePlaceholder')} /></div>
             <div className="space-y-2"><Label>{t('auth.register.password')}</Label><Input type="password" required minLength={6} value={form.password} onChange={set('password')} placeholder={t('auth.register.passwordHint')} /></div>
             <div className="space-y-2">
               <Label>{t('auth.register.iAmA')}</Label>

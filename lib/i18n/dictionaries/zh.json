@@ -202,6 +202,8 @@
       "subheading": "立即开始您的3个月高级试用。",
       "fullName": "全名",
       "email": "电子邮件",
+      "phone": "电话号码（可选）",
+      "phonePlaceholder": "+91 98765 43210",
       "password": "密码",
       "passwordHint": "至少6个字符",
       "iAmA": "我是",

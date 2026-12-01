@@ -202,6 +202,8 @@
       "subheading": "즉시 3개월 프리미엄 체험을 시작하세요.",
       "fullName": "전체 이름",
       "email": "이메일",
+      "phone": "전화번호 (선택사항)",
+      "phonePlaceholder": "+91 98765 43210",
       "password": "비밀번호",
       "passwordHint": "최소 6자",
       "iAmA": "나는",
