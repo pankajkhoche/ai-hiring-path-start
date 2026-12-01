@@ -242,6 +242,17 @@
     "adminAccessBadge": "管理员访问",
     "adminPanel": "管理员面板"
   },
+  "verifyEmail": {
+    "bannerText": "验证您的电子邮件以保护您的账户。",
+    "verifyButton": "立即验证",
+    "dialogTitle": "验证您的电子邮件",
+    "dialogSubtitle": "请输入发送至 {email} 的6位验证码",
+    "submit": "验证邮箱",
+    "resend": "重新发送验证码",
+    "resendIn": "{seconds}秒后重新发送",
+    "successToast": "邮箱验证成功！",
+    "resendSuccessToast": "验证码已发送"
+  },
   "dashboard": {
     "overview": {
       "welcomeBack": "欢迎回来，{name}",

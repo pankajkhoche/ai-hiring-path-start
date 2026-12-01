@@ -154,6 +154,17 @@
     "adminAccessBadge": "Admin Access",
     "adminPanel": "Admin Panel"
   },
+  "verifyEmail": {
+    "bannerText": "Verify your email address to secure your account.",
+    "verifyButton": "Verify now",
+    "dialogTitle": "Verify your email",
+    "dialogSubtitle": "Enter the 6-digit code sent to {email}",
+    "submit": "Verify email",
+    "resend": "Resend code",
+    "resendIn": "Resend in {seconds}s",
+    "successToast": "Email verified!",
+    "resendSuccessToast": "Verification code sent"
+  },
   "dashboard": {
     "overview": {
       "welcomeBack": "Welcome back, {name}",
