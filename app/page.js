@@ -92,6 +92,7 @@ export default function Landing() {
             <LanguageSwitcher className="hidden sm:flex" />
             <ThemeToggle />
             <Link href="/login"><Button variant="ghost" size="sm">{t('nav.login')}</Button></Link>
+            {!loggedIn && <Link href="/register"><Button variant="ghost" size="sm">{t('nav.register')}</Button></Link>}
             <Link href={primaryHref}><Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">{t('nav.startTrial')} <ArrowRight className="ml-1 h-4 w-4" /></Button></Link>
           </div>
         </div>
