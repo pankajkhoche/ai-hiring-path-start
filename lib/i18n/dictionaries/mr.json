@@ -242,6 +242,17 @@
     "adminAccessBadge": "प्रशासन प्रवेश",
     "adminPanel": "प्रशासन पॅनेल"
   },
+  "verifyEmail": {
+    "bannerText": "तुमचे खाते सुरक्षित करण्यासाठी तुमचा ईमेल सत्यापित करा.",
+    "verifyButton": "आता सत्यापित करा",
+    "dialogTitle": "तुमचा ईमेल सत्यापित करा",
+    "dialogSubtitle": "{email} वर पाठवलेला 6-अंकी कोड टाका",
+    "submit": "ईमेल सत्यापित करा",
+    "resend": "कोड पुन्हा पाठवा",
+    "resendIn": "{seconds} सेकंदांत पुन्हा पाठवा",
+    "successToast": "ईमेल सत्यापित झाले!",
+    "resendSuccessToast": "सत्यापन कोड पाठवला"
+  },
   "dashboard": {
     "overview": {
       "welcomeBack": "पुन्हा स्वागत आहे, {name}",

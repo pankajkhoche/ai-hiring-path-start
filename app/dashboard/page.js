@@ -16,6 +16,7 @@ import Skills from '@/components/dash/skills';
 import Jobs from '@/components/dash/jobs';
 import Roadmap from '@/components/dash/roadmap';
 import Billing from '@/components/dash/billing';
+import VerifyEmailBanner from '@/components/dash/verify-email-banner';
 import { LogoMark } from '@/components/logo';
 import ThemeToggle from '@/components/theme-toggle';
 import LanguageSwitcher from '@/components/language-switcher';
@@ -96,7 +97,10 @@ export default function Dashboard() {
             <ThemeToggle />
           </div>
         </header>
-        <main className="p-4 md:p-8">{views[active]}</main>
+        <main className="p-4 md:p-8">
+          <VerifyEmailBanner user={user} onVerified={setUser} />
+          {views[active]}
+        </main>
       </div>
     </div>
   );

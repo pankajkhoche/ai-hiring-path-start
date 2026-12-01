@@ -2,10 +2,22 @@ import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '@/lib/mongodb';
 import { ask, askJson, resolveProvider, PROVIDERS } from '@/lib/llm';
-import { hashPassword, verifyPassword, signToken, verifyToken, computeAccess, hasFeature } from '@/lib/auth';
+import { hashPassword, verifyPassword, signToken, verifyToken, computeAccess, hasFeature, generateOtp } from '@/lib/auth';
 import { gradeCodingProblem, gradeSqlTestCases } from '@/lib/judge0';
 import { isConfigured as razorpayConfigured, createOrder as createRazorpayOrder, verifyPaymentSignature, keyId as razorpayKeyId } from '@/lib/razorpay';
-import { sendMail, welcomeEmailHtml, paymentReceiptEmailHtml } from '@/lib/email';
+import { sendMail, welcomeEmailHtml, verifyEmailOtpHtml, paymentReceiptEmailHtml } from '@/lib/email';
+
+const OTP_TTL_MS = 15 * 60 * 1000;
+const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
+
+async function sendVerificationOtp(db, user) {
+  const otp = generateOtp();
+  const now = new Date();
+  await db.collection('users').updateOne({ id: user.id }, { $set: {
+    emailOtp: otp, emailOtpExpiresAt: new Date(now.getTime() + OTP_TTL_MS), emailOtpLastSentAt: now,
+  } });
+  try { await sendMail({ to: user.email, subject: 'Verify your email — AI Hiring Path', html: verifyEmailOtpHtml({ name: user.name, otp }) }); } catch (e) { console.error('Verification email failed:', e.message); }
+}
 
 export const runtime = 'nodejs';
 // Full technical-assessment grading runs many Judge0 calls in sequence (rate-limited
@@ -49,7 +61,7 @@ async function ensureSeed(db) {
       id: uuidv4(), name: 'Super Admin', email: adminEmail,
       passwordHash: hashPassword(process.env.ADMIN_SEED_PASSWORD), role: 'SUPER_ADMIN',
       trialStartsAt: new Date(), trialEndsAt: new Date(Date.now() + 3650 * 86400000),
-      subscription: null, manualGrant: null, createdAt: new Date(),
+      subscription: null, manualGrant: null, emailVerified: true, createdAt: new Date(),
     });
   }
 }
@@ -61,6 +73,7 @@ function publicUser(u) {
     id: u.id, name: u.name, email: u.email, role: u.role,
     createdAt: u.createdAt, trialEndsAt: u.trialEndsAt,
     subscription: u.subscription || null, manualGrant: u.manualGrant || null,
+    emailVerified: Boolean(u.emailVerified),
     access,
   };
 }
@@ -151,13 +164,39 @@ async function handle(request, { params }) {
         id: uuidv4(), name, email: String(email).toLowerCase(), passwordHash: hashPassword(password),
         role: allowedRoles.includes(role) ? role : 'CANDIDATE',
         trialStartsAt: now, trialEndsAt: new Date(now.getTime() + 90 * 86400000),
-        subscription: null, manualGrant: null, profile: {}, createdAt: now,
+        subscription: null, manualGrant: null, profile: {}, emailVerified: false, createdAt: now,
       };
       await db.collection('users').insertOne(user);
       await logActivity(db, user.id, 'account', 'Account created with 3-month Premium trial');
       try { await sendMail({ to: user.email, subject: 'Welcome to AI Hiring Path', html: welcomeEmailHtml({ name: user.name }) }); } catch (e) { console.error('Welcome email failed:', e.message); }
+      await sendVerificationOtp(db, user);
       const token = signToken({ id: user.id, role: user.role });
       return json({ token, user: publicUser(user) });
+    }
+
+    if (route === '/auth/verify-email' && method === 'POST') {
+      const auth = await getAuthUser(request, db);
+      if (!auth) return err('Unauthorized', 401);
+      if (auth.emailVerified) return json({ ok: true, user: publicUser(auth) });
+      const { code } = body;
+      if (!code) return err('Verification code is required');
+      if (!auth.emailOtp || !auth.emailOtpExpiresAt || new Date(auth.emailOtpExpiresAt) < new Date()) return err('Code expired — request a new one', 400);
+      if (String(code).trim() !== auth.emailOtp) return err('Incorrect code', 400);
+      await db.collection('users').updateOne({ id: auth.id }, { $set: { emailVerified: true }, $unset: { emailOtp: '', emailOtpExpiresAt: '', emailOtpLastSentAt: '' } });
+      await logActivity(db, auth.id, 'account', 'Email verified');
+      const updated = await db.collection('users').findOne({ id: auth.id });
+      return json({ ok: true, user: publicUser(updated) });
+    }
+
+    if (route === '/auth/resend-verification' && method === 'POST') {
+      const auth = await getAuthUser(request, db);
+      if (!auth) return err('Unauthorized', 401);
+      if (auth.emailVerified) return json({ ok: true });
+      if (auth.emailOtpLastSentAt && Date.now() - new Date(auth.emailOtpLastSentAt).getTime() < OTP_RESEND_COOLDOWN_MS) {
+        return err('Please wait a moment before requesting another code', 429);
+      }
+      await sendVerificationOtp(db, auth);
+      return json({ ok: true });
     }
 
     if (route === '/auth/login' && method === 'POST') {

@@ -242,6 +242,17 @@
     "adminAccessBadge": "管理者アクセス",
     "adminPanel": "管理パネル"
   },
+  "verifyEmail": {
+    "bannerText": "アカウントを保護するためにメールアドレスを確認してください。",
+    "verifyButton": "今すぐ確認",
+    "dialogTitle": "メールアドレスの確認",
+    "dialogSubtitle": "{email} に送信された6桁のコードを入力してください",
+    "submit": "メールを確認",
+    "resend": "コードを再送信",
+    "resendIn": "{seconds}秒後に再送信",
+    "successToast": "メールアドレスが確認されました!",
+    "resendSuccessToast": "確認コードを送信しました"
+  },
   "dashboard": {
     "overview": {
       "welcomeBack": "お帰りなさい、{name}",
