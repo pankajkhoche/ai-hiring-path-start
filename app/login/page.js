@@ -26,7 +26,8 @@ export default function LoginPage() {
       const { token, user } = await api('/auth/login', { method: 'POST', body: { email, password } });
       setAuth(token, user);
       toast.success(t('auth.login.welcomeBack', { name: user.name.split(' ')[0] }));
-      router.push(user.role === 'SUPER_ADMIN' || user.role === 'ADMIN' ? '/admin' : '/dashboard');
+      if (['SUPER_ADMIN', 'ADMIN'].includes(user.role)) router.push('/admin');
+      else router.push(user.emailVerified ? '/dashboard' : '/verify-email');
     } catch (err) {
       toast.error(err.message);
     } finally { setLoading(false); }

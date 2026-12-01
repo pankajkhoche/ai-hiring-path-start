@@ -16,7 +16,6 @@ import Skills from '@/components/dash/skills';
 import Jobs from '@/components/dash/jobs';
 import Roadmap from '@/components/dash/roadmap';
 import Billing from '@/components/dash/billing';
-import VerifyEmailBanner from '@/components/dash/verify-email-banner';
 import { LogoMark } from '@/components/logo';
 import ThemeToggle from '@/components/theme-toggle';
 import LanguageSwitcher from '@/components/language-switcher';
@@ -44,7 +43,10 @@ export default function Dashboard() {
   useEffect(() => {
     if (!getToken()) { router.replace('/login'); return; }
     setUser(getUser());
-    api('/auth/me').then(({ user }) => { setUser(user); updateUser(user); }).catch((e) => { if (e.status === 401) logout(); });
+    api('/auth/me').then(({ user }) => {
+      if (!user.emailVerified && !['SUPER_ADMIN', 'ADMIN'].includes(user.role)) { router.replace('/verify-email'); return; }
+      setUser(user); updateUser(user);
+    }).catch((e) => { if (e.status === 401) logout(); });
   }, [router]);
 
   if (!user) return <div className="min-h-screen grid place-items-center text-muted-foreground"><Sparkles className="h-6 w-6 animate-pulse" /></div>;
@@ -97,10 +99,7 @@ export default function Dashboard() {
             <ThemeToggle />
           </div>
         </header>
-        <main className="p-4 md:p-8">
-          <VerifyEmailBanner user={user} onVerified={setUser} />
-          {views[active]}
-        </main>
+        <main className="p-4 md:p-8">{views[active]}</main>
       </div>
     </div>
   );

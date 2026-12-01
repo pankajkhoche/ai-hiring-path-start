@@ -165,7 +165,8 @@
     "resend": "Resend code",
     "resendIn": "Resend in {seconds}s",
     "successToast": "Email verified!",
-    "resendSuccessToast": "Verification code sent"
+    "resendSuccessToast": "Verification code sent",
+    "useAnotherAccount": "Use a different account"
   },
   "dashboard": {
     "overview": {

@@ -253,7 +253,8 @@
     "resend": "कोड पुन्हा पाठवा",
     "resendIn": "{seconds} सेकंदांत पुन्हा पाठवा",
     "successToast": "ईमेल सत्यापित झाले!",
-    "resendSuccessToast": "सत्यापन कोड पाठवला"
+    "resendSuccessToast": "सत्यापन कोड पाठवला",
+    "useAnotherAccount": "वेगळे खाते वापरा"
   },
   "dashboard": {
     "overview": {

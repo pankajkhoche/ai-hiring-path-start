@@ -253,7 +253,8 @@
     "resend": "コードを再送信",
     "resendIn": "{seconds}秒後に再送信",
     "successToast": "メールアドレスが確認されました!",
-    "resendSuccessToast": "確認コードを送信しました"
+    "resendSuccessToast": "確認コードを送信しました",
+    "useAnotherAccount": "別のアカウントを使用"
   },
   "dashboard": {
     "overview": {

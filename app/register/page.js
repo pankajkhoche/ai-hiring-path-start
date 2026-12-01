@@ -26,7 +26,7 @@ export default function RegisterPage() {
       const { token, user } = await api('/auth/register', { method: 'POST', body: form });
       setAuth(token, user);
       toast.success(t('auth.register.successToast'));
-      router.push('/dashboard');
+      router.push('/verify-email');
     } catch (err) {
       toast.error(err.message);
     } finally { setLoading(false); }
